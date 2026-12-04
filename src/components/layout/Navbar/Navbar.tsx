@@ -148,9 +148,14 @@ export function Navbar() {
 
           <div className={styles.navRight}>
             {siteConfig.name === "Credify" && (
-              <a href="https://login.credifyfast.com" className={styles.navSignIn} onClick={() => setActiveDropdown(null)} target="_blank" rel="noopener noreferrer">
-                Sign In
-              </a>
+              <>
+                <a href="https://signup.credifyfast.com" className={styles.navSignUp} onClick={() => setActiveDropdown(null)} target="_blank" rel="noopener noreferrer">
+                  Sign up
+                </a>
+                <a href="https://login.credifyfast.com" className={styles.navSignIn} onClick={() => setActiveDropdown(null)} target="_blank" rel="noopener noreferrer">
+                  Log in
+                </a>
+              </>
             )}
             <a href={phoneHref} className={styles.navCta} onClick={() => setActiveDropdown(null)}>
               {phoneText}
@@ -242,11 +247,19 @@ export function Navbar() {
         })}
 
         {siteConfig.name === "Credify" && (
+          <a href="https://signup.credifyfast.com" className={styles.navSignUpMobile} onClick={() => {
+            setIsMobileOpen(false);
+            setActiveMobileDropdown(null);
+          }} target="_blank" rel="noopener noreferrer">
+            Sign up
+          </a>
+        )}
+        {siteConfig.name === "Credify" && (
           <a href="https://login.credifyfast.com" className={styles.navSignInMobile} onClick={() => {
             setIsMobileOpen(false);
             setActiveMobileDropdown(null);
           }} target="_blank" rel="noopener noreferrer">
-            Sign In
+            Log in
           </a>
         )}
         <a href={phoneHref} className={styles.navCtaMobile} onClick={() => {
